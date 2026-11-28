@@ -1,0 +1,33 @@
+{
+  "name": "Gmail Manager - AI Email Draft & Approval",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:5000/api/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"to_email\": \"recipient@example.com\",\n  \"subject\": \"AI Drafted Follow-up\",\n  \"body_text\": \"Hello, this draft was created by n8n for human approval.\",\n  \"approval_required\": true,\n  \"idempotency_key\": \"n8n-{{ $execution.id }}\"\n}",
+        "options": {}
+      },
+      "name": "Create Email Draft",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{"node": "Create Email Draft", "type": "main", "index": 0}]]
+    }
+  }
+}

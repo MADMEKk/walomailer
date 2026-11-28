@@ -1,0 +1,13 @@
+services:
+  gmail-manager:
+    build: .
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    volumes:
+      - gmail_manager_data:/app/backend/instance
+    restart: unless-stopped
+
+volumes:
+  gmail_manager_data:
